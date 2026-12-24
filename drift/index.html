@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Join my crew in Sidereal Drift">
+<meta property="og:description" content="Trade, fight and fly through a galaxy that changes with every deed.">
+<title>Join a crew · Sidereal Drift</title>
+<style>
+	:root { color-scheme: dark; }
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+		padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+		background: radial-gradient(ellipse at 80% 0%, #12343d 0%, #070a14 55%); color: #ece6d8;
+		font: 17px/1.45 -apple-system, "Noto Sans", system-ui, sans-serif;
+	}
+	main { width: 100%; max-width: 400px; }
+	h1 { font-size: 28px; line-height: 1.2; margin: 6px 0 10px; }
+	p { margin: 0 0 18px; color: #aeb8c6; }
+	.game { color: #ff9a3c; font-weight: 600; margin: 0; }
+	.button {
+		display: block; width: 100%; padding: 15px; margin: 0 0 12px; border: 1px solid #55637a; background: #1c2433; color: #ece6d8;
+		font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+		clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+	}
+	.main { background: #ff9a3c; border-color: #ff9a3c; color: #14100a; }
+	.button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+	h2 { font-size: 17px; margin: 26px 0 10px; }
+	small { display: block; color: #8d98a8; font-size: 14px; margin-top: 14px; }
+	[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+	<p class="game">Sidereal Drift</p>
+	<section id="good" hidden>
+		<h1>A friend wants you in their crew</h1>
+		<p>Up to eight captains share one galaxy, and each flies their own ship.</p>
+		<a class="button main" id="open">Open the game and join</a>
+		<h2>Don't have the game yet?</h2>
+		<a class="button" id="get" href="https://testflight.apple.com/join/qsGR8tT6">Get it with TestFlight</a>
+		<p>It's free. Once it's installed, tap your friend's link again.</p>
+		<button class="button" id="copy">Copy the invite</button>
+		<small>If the game doesn't open, copy the invite. Then tap “Paste an invite” and “Join a crew” in the game's menu.</small>
+	</section>
+	<section id="bad">
+		<h1>This link isn't complete</h1>
+		<p>Part of it got lost on the way. Ask your friend to send it again.</p>
+	</section>
+</main>
+<script>
+	// The invite comes after the "#", so it never leaves this device.
+	function show() {
+		let invite = '';
+		try { invite = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+		const good = invite.length < 300 && /^[\w.:[\]-]+\/(\w{4}-){3}\w{4}(\/\w{4}-\w{4})?$/.test(invite);
+		document.getElementById('good').hidden = !good;
+		document.getElementById('bad').hidden = good;
+		if (!good) return;
+		document.getElementById('open').href = 'siderealdrift://join#' + invite;
+		const copy = document.getElementById('copy');
+		copy.textContent = 'Copy the invite';
+		copy.onclick = async () => {
+			try { await navigator.clipboard.writeText(invite); copy.textContent = 'Copied'; }
+			catch (e) { prompt('Copy this invite:', invite); }
+		};
+	}
+	addEventListener('hashchange', show);
+	show();
+</script>
+</body>
+</html>

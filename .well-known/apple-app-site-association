@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["XN2L6B7ZT7.com.talyntstudios.siderealdrift"],
+        "components": [{ "/": "/drift/*", "comment": "Invite links open the game" }]
+      }
+    ]
+  }
+}
